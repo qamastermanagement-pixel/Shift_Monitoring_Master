@@ -27,26 +27,121 @@ document.addEventListener("DOMContentLoaded", () => {
 })
 
 const CHANNEL_MASTERS = {
-  1: ["Master A12", "Master B12", "Master C12", "Master D12", "Master E12"],
-  2: ["Master A22", "Master B22", "Master C22", "Master D22", "Master E22"],
-  3: ["Master A32", "Master B32", "Master C32", "Master D32", "Master E32"],
-  4: ["Master A42", "Master B42", "Master C42", "Master D42", "Master E42"],
-  5: ["Master A52", "Master B52", "Master C52", "Master D52", "Master E52"],
-  6: ["Master A62", "Master B62", "Master C62", "Master D62", "Master E62"],
-  7: ["Master A72", "Master B72", "Master C72", "Master D72", "Master E72"],
-  8: ["Master A82", "Master B82", "Master C82", "Master D82", "Master E82"],
-  9: ["Master A92", "Master B92", "Master C92", "Master D92", "Master E92"],
-  10: ["Master A102", "Master B102", "Master C102", "Master D102", "Master E102"],
-  11: ["Master A112", "Master B112", "Master C112", "Master D112", "Master E112"],
-  12: ["Master A122", "Master B122", "Master C122", "Master D122", "Master E122"],
-  13: ["Master A132", "Master B132", "Master C132", "Master D132", "Master E132"],
-  14: ["Master A142", "Master B142", "Master C142", "Master D142", "Master E142"],
-  15: ["Master A152", "Master B152", "Master C152", "Master D152", "Master E152"],
-  16: ["Master A162", "Master B162", "Master C162", "Master D162", "Master E162"],
-}
-
-const CONFIG = {
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec",
+  1: ["Master A1", "Master B1", "Master C1", "Master D1", "Master E1"],
+  2: ["Master A2", "Master B2", "Master C2", "Master D2", "Master E2"],
+  3: ["Master A3", "Master B3", "Master C3", "Master D3", "Master E3"],
+  4: ["Master A4", "Master B4", "Master C4", "Master D4", "Master E4"],
+  5: ["Master A5", "Master B5", "Master C5", "Master D5", "Master E5"],
+  6: ["Master A6", "Master B6", "Master C6", "Master D6", "Master E6"],
+  7: ["Master A7", "Master B7", "Master C7", "Master D7", "Master E7"],
+  8: ["Master A8", "Master B8", "Master C8", "Master D8", "Master E8"],
+  9: ["Master A9", "Master B9", "Master C9", "Master D9", "Master E9"],
+  10: ["Master A10", "Master B10", "Master C10", "Master D10", "Master E10"],
+  11: ["Master A11", "Master B11", "Master C11", "Master D11", "Master E11"],
+  12: [
+    { name: "OR Raceway Grinding", code: "A12de1" },
+    { name: "OR Raceway Grinding", code: "A12de2" },
+    { name: "IR Raceway Grinding", code: "A12Di1" },
+    { name: "IR Raceway Grinding", code: "A12Di2" },
+    { name: "IR Raceway Grinding", code: "A12Dk1" },
+    { name: "IR Bore Grinding", code: "A12do1" },
+    { name: "IR Bore Grinding", code: "A12do2" },
+    { name: "OD Inspection", code: "A12AO1" },
+    { name: "OD Inspection", code: "A12AO2" },
+    { name: "OD Inspection", code: "A12AO3" },
+    { name: "OD Inspection", code: "A12AO4" },
+    { name: "OD Inspection", code: "A12dm1" },
+    { name: "ID (Bore) Inspection", code: "A12AI1" },
+    { name: "ID (Bore) Inspection", code: "A12AI2" },
+    { name: "ID (Bore) Inspection", code: "A12AI3" },
+    { name: "ID (Bore) Inspection", code: "A12AI4" },
+    { name: "Bore Profile", code: "A12Mn1" },
+    { name: "Pairing & Ball Filling", code: "A12PR1" },
+    { name: "Pairing & Ball Filling", code: "A12PR2" },
+    { name: "Pairing & Ball Filling", code: "A12PR3" },
+    { name: "Pairing & Ball Filling", code: "A12PR4" },
+    { name: "Rivet Check", code: "A12RV1" },
+    { name: "Rivet Check", code: "A12RV2" },
+    { name: "Rivet Check", code: "A12RV3" },
+    { name: "Free run/Rotate Check", code: "A12AS1" },
+    { name: "Free run/Rotate Check", code: "A12AS2" },
+    { name: "Noise and Vibration lvl Check", code: "A12MV1" },
+    { name: "Noise and Vibration lvl Check", code: "A12MV2" },
+    { name: "Noise and Vibration lvl Check", code: "A12MV3" },
+    { name: "Auto Clearance Check", code: "A12C21" },
+    { name: "Auto Clearance Check", code: "A12Cn1" },
+    { name: "Auto Clearance Check", code: "A12C31" },
+    { name: "Auto Clearance Check", code: "A12C41" },
+    { name: "Auto Clearance Check", code: "A12C51" },
+    { name: "Seal Height Check", code: "A12AG1" },
+    { name: "Seal Height Check", code: "A12AG2" },
+    { name: "Seal Height Check", code: "A12AG3" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A12PO1" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A12PO2" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A12PO3" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A12SH1" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A12SH2" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A12SH3" },
+    { name: "Bore Profile", code: "A12Mn2" },
+    { name: "Bore Profile", code: "A12Mn3" },
+    { name: "Bore Profile", code: "A12Mn4" },
+  ],
+  13: [
+    { name: "OR Raceway Grinding", code: "A13de1" },
+    { name: "OR Raceway Grinding", code: "A13de2" },
+    { name: "IR Raceway Grinding", code: "A13Di1" },
+    { name: "IR Raceway Grinding", code: "A13Di2" },
+    { name: "IR Raceway Grinding", code: "A13Dk1" },
+    { name: "IR Bore Grinding", code: "A13do1" },
+    { name: "IR Bore Grinding", code: "A13do2" },
+    { name: "Bore Profile", code: "A13Mn1" },
+    { name: "OD Inspection", code: "A13Dm1" },
+    { name: "OD Inspection", code: "A13AO1" },
+    { name: "OD Inspection", code: "A13AO2" },
+    { name: "OD Inspection", code: "A13AO3" },
+    { name: "OD Inspection", code: "A13AO4" },
+    { name: "ID (Bore) Inspection", code: "A13AI1" },
+    { name: "ID (Bore) Inspection", code: "A13AI2" },
+    { name: "ID (Bore) Inspection", code: "A13AI3" },
+    { name: "ID (Bore) Inspection", code: "A13AI4" },
+    { name: "Pairing & Ball Filling", code: "A13PR1" },
+    { name: "Pairing & Ball Filling", code: "A13PR2" },
+    { name: "Pairing & Ball Filling", code: "A13PR3" },
+    { name: "Pairing & Ball Filling", code: "A13PR4" },
+    { name: "Rivet Check", code: "A13RV1" },
+    { name: "Rivet Check", code: "A13RV2" },
+    { name: "Rivet Check", code: "A13RV3" },
+    { name: "Noise and Vibration lvl Check", code: "A13MV1" },
+    { name: "Noise and Vibration lvl Check", code: "A13MV2" },
+    { name: "Noise and Vibration lvl Check", code: "A13MV3" },
+    { name: "Auto Clearance Check", code: "A13C21" },
+    { name: "Auto Clearance Check", code: "A13Cn1" },
+    { name: "Auto Clearance Check", code: "A13C31" },
+    { name: "Auto Clearance Check", code: "A13C41" },
+    { name: "Auto Clearance Check", code: "A13C51" },
+    { name: "Seal Height Check", code: "A13AG1" },
+    { name: "Seal Height Check", code: "A13AG2" },
+    { name: "Seal Height Check", code: "A13AG3" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A13PO1" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A13PO2" },
+    { name: "Missing: Rivet, Ball, Cage Check", code: "A13PO3" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH1" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH2" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH3" },
+    { name: "Free run/Rotate Check", code: "A13AS1" },
+    { name: "Free run/Rotate Check", code: "A13AS2" },
+    { name: "Auto Clearance Check", code: "A13Cn2" },
+    { name: "Auto Clearance Check", code: "A13Cn3" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH4" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH5" },
+    { name: "Seal: Open, RS1/Z, 2RS1/2Z Check", code: "A13SH6" },
+    { name: "Bore Profile", code: "A13Mn2" },
+    { name: "Bore Profile", code: "A13Mn3" },
+    { name: "Bore Profile", code: "A13Mn4" },
+  ],
+  14: ["Master A14", "Master B14", "Master C14", "Master D14", "Master E14"],
+  15: ["Master A15", "Master B15", "Master C15", "Master D15", "Master E15"],
+  16: ["Master A16", "Master B16", "Master C16", "Master D16", "Master E16"],
 }
 
 function goToStep2() {
@@ -78,11 +173,14 @@ function goToStep2() {
   masterList.innerHTML = ""
 
   masters.forEach((master, index) => {
+    const masterName = typeof master === "string" ? master : `${master.name} (${master.code})`
+    const masterCode = typeof master === "string" ? "" : master.code
+
     const masterItem = document.createElement("div")
     masterItem.className = "master-item"
     masterItem.innerHTML = `
             <div class="master-item-header">
-                <div class="master-name">${index + 1}. ${master}</div>
+                <div class="master-name">${index + 1}. ${masterName}</div>
                 <div class="status-buttons">
                     <button type="button" class="btn-ok" onclick="selectStatus(${index}, 'OK')">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -159,7 +257,8 @@ async function submitData() {
 
     if (!status) {
       allSelected = false
-      alert(`Mohon pilih status untuk ${masters[i]}`)
+      const masterDisplay = typeof masters[i] === "string" ? masters[i] : `${masters[i].name} (${masters[i].code})`
+      alert(`Mohon pilih status untuk ${masterDisplay}`)
       return
     }
 
@@ -167,13 +266,18 @@ async function submitData() {
     if (status === "NG") {
       remark = document.getElementById(`remark-text-${i}`).value.trim()
       if (!remark) {
-        alert(`Mohon isi remark untuk ${masters[i]} yang berstatus NG`)
+        const masterDisplay = typeof masters[i] === "string" ? masters[i] : `${masters[i].name} (${masters[i].code})`
+        alert(`Mohon isi remark untuk ${masterDisplay} yang berstatus NG`)
         return
       }
     }
 
+    const masterData =
+      typeof masters[i] === "string" ? { name: masters[i], code: "" } : { name: masters[i].name, code: masters[i].code }
+
     masterResults.push({
-      master: masters[i],
+      master: masterData.name,
+      code: masterData.code,
       status: status,
       remark: remark,
     })
@@ -194,7 +298,7 @@ async function submitData() {
 
   try {
     // Send data to Google Apps Script
-    const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+    const response = await fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
       method: "POST",
       mode: "no-cors",
       headers: {
