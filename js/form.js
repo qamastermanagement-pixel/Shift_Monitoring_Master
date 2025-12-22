@@ -245,6 +245,10 @@ async function submitData() {
   const channel = sessionStorage.getItem("channel")
   const masters = CHANNEL_MASTERS[channel]
 
+  console.log("[v0] Starting form submission...")
+  console.log("[v0] Channel:", channel)
+  console.log("[v0] CONFIG.APPS_SCRIPT_URL:", window.CONFIG.APPS_SCRIPT_URL)
+
   // Collect master check results
   const masterResults = []
   let allSelected = true
@@ -276,7 +280,7 @@ async function submitData() {
       typeof masters[i] === "string" ? { name: masters[i], code: "" } : { name: masters[i].name, code: masters[i].code }
 
     masterResults.push({
-      master: masterData.name,
+      name: masterData.name,
       code: masterData.code,
       status: status,
       remark: remark,
@@ -288,24 +292,27 @@ async function submitData() {
     tanggal: sessionStorage.getItem("tanggal"),
     shift: sessionStorage.getItem("shift"),
     npk: sessionStorage.getItem("npk"),
-    channel: channel,
+    channel: `Channel ${channel}`,
     masters: masterResults,
-    timestamp: new Date().toISOString(),
   }
+
+  console.log("[v0] Data to send:", JSON.stringify(data, null, 2))
 
   // Show loading modal
   document.getElementById("loadingModal").classList.add("show")
 
   try {
-    // Send data to Google Apps Script
-    const response = await fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
+    const response = await fetch(window.CONFIG.APPS_SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "text/plain;charset=utf-8",
       },
       body: JSON.stringify(data),
     })
+
+    console.log("[v0] Response status:", response.status)
+    const result = await response.text()
+    console.log("[v0] Response text:", result)
 
     // Hide loading modal
     document.getElementById("loadingModal").classList.remove("show")
@@ -319,8 +326,8 @@ async function submitData() {
     // Redirect to dashboard
     window.location.href = "dashboard.html"
   } catch (error) {
-    console.error("Error:", error)
+    console.error("[v0] Error:", error)
     document.getElementById("loadingModal").classList.remove("show")
-    alert("Gagal menyimpan data. Pastikan URL Google Apps Script sudah benar.")
+    alert("Gagal menyimpan data. Error: " + error.message)
   }
 }
